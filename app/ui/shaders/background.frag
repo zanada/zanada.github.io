@@ -27,11 +27,13 @@ void main() {
 	vec2 worldCoord = vec2(coordFlipped.x, coordFlipped.y + u_scroll);
 
 	// Simple example logic using scroll and time
-	float value = 0.5 + cnoise3(vec3(worldCoord * 0.02, u_time/15.0)) * 0.5;
-	value = pow(value, 4.0) * 2.0 - 0.3;
+	float value = (1.0 + cnoise3(vec3(worldCoord * 0.16, 0.0/15.0))) * 0.5;
+	//value = pow(value, 4.0) * 2.0 - 0.3;
+	gl_FragColor = vec4(vec3(value), 1.0);
+	return;
 	//value = texture2D(u_noiseTexture, worldCoord / u_noiseTextureSize).r;
 
-	float threshold = texture2D(u_noiseTexture, worldCoord / u_noiseTextureSize).r;
+	float threshold = bayer2(worldCoord);//texture2D(u_noiseTexture, worldCoord / u_noiseTextureSize).r;
 
 	if (value < threshold) discard;
 	gl_FragColor = vec4(vec3(0.82, 0.741, 0.812), 1.0);

@@ -7,9 +7,10 @@ import fragmentShader from "../shaders/background.frag";
 import blueNoise from "../shaders/dither/patterns/BlueNoise_L_32.png";
 
 const Background: React.FC = () => {
-	const pixelSize = 4.0;
-	const lowPixelRatio = 1.0/pixelSize; // 1/n => nxn "pixels"
+	const pixelSize = 32.0;
 	const canvasRef = useRef<HTMLCanvasElement>(null);
+	const [windowPixelHeight, setWindowPixelHeight] = useState(0); 
+	const [windowPixelWidth, setWindowPixelWidth] = useState(0); 
 
 	useEffect(() => {
 		const canvas = canvasRef.current;
@@ -49,25 +50,28 @@ const Background: React.FC = () => {
 		const resize = () => {
 			// 1. Sync canvas internal pixel dimensions with its CSS/offset size
 			// Using devicePixelRatio ensures it stays sharp on Retina displays
-			canvas.width = window.innerWidth * lowPixelRatio;
-			canvas.height = window.innerHeight * lowPixelRatio;
+			const width = Math.ceil((window.visualViewport?.width || window.innerWidth)/2.0 / pixelSize);
+			const height = Math.ceil((window.visualViewport?.height || window.innerHeight)/2.0 / pixelSize);
+			setWindowPixelWidth(width);
+			setWindowPixelHeight(height);
+			canvas.width = width;
+			canvas.height = height;
 		};
 
-		let ticking = false;
-		
 		const handleScroll = () => {
-			if (!ticking) {
-				window.requestAnimationFrame(() => {
-					const subPixelOffset = -(window.scrollY % pixelSize);
-					canvas.style.transform = `translate3d(0, ${subPixelOffset}px, 0)`;
-					ticking = false;
-				});
-				ticking = true;
-			}
+			const scrollY = window.visualViewport?.pageTop ?? window.scrollY;
+			const subPixelOffset = -(scrollY % pixelSize);
+			canvas.style.transform = `translate3d(0, ${subPixelOffset}px, 0)`;
 		};
 
 		window.addEventListener("scroll", handleScroll, { passive: true });
+		if (window.visualViewport) {
+			window.visualViewport.addEventListener('scroll', handleScroll, { passive: true });
+		}
 		window.addEventListener("resize", resize);
+		if (window.visualViewport) {
+			window.visualViewport.addEventListener('resize', resize);
+		}
 		resize(); // call once initially
 
 		// Define the drawing command
@@ -91,7 +95,7 @@ const Background: React.FC = () => {
 
 			uniforms: {
 				u_time: ({ tick }) => tick * 0.01,
-				u_scroll: () => Math.floor(window.scrollY / pixelSize),
+				u_scroll: () => Math.floor((window.visualViewport?.pageTop ?? window.scrollY) / pixelSize),
 				u_resolution: ({ drawingBufferWidth, drawingBufferHeight }) => [drawingBufferWidth, drawingBufferHeight],
 				u_noiseTexture: () => noiseTexture,
 				u_noiseTextureSize: () => noiseTexture.width
@@ -111,7 +115,13 @@ const Background: React.FC = () => {
 
 		return () => {
 			window.removeEventListener("scroll", handleScroll)
+			if (window.visualViewport) {
+				window.visualViewport.removeEventListener('scroll', handleScroll);
+			}
 			window.removeEventListener("resize", resize);
+			if (window.visualViewport) {
+				window.visualViewport.removeEventListener('resize', resize);
+			}
 			frame.cancel();
 			regl.destroy();
 		};
@@ -120,8 +130,9 @@ const Background: React.FC = () => {
 	return (
 		<canvas
 			ref={canvasRef}
-			style={{height: `calc(100vh + ${pixelSize}px)`}}
-			className="fixed top-0 left-0 -z-10 w-full pointer-events-none bg-transparent [image-rendering:crisp-edges]"
+			style={{height: `calc(${windowPixelHeight * pixelSize}px)`,
+					width: `calc(${windowPixelWidth * pixelSize}px)`}}
+			className="fixed top-8 left-4 -z-10 pointer-events-none bg-transparent [image-rendering:crisp-edges]"
 		/>
 	);
 };
