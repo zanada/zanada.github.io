@@ -1,0 +1,54 @@
+.window {
+	color: var(--color-brand-050);
+	filter: drop-shadow(calc(-4px * var(--px-scale)) calc(4px * var(--px-scale)) #cb88ff63);
+
+	display: flex;
+	flex-flow: column nowrap;
+	justify-content: flex-start;
+	gap: calc(3px * var(--px-scale));
+}
+
+.bar {
+	/* background-color: #00aaff6d; */
+	flex:none;
+	height:calc(15px * var(--px-scale));
+	color: black;
+	/* margin: calc(4px * var(--px-scale)); */
+
+	display: flex;
+	flex-flow: row nowrap;
+	justify-content: flex-start;
+	align-items: center;
+	gap: calc(3px * var(--px-scale));
+	line-height: 0;
+}
+.body {
+	/* background: #ff3e3e5a; */
+	flex:auto;
+	padding:
+		calc(8px * var(--px-scale))
+		calc(8px * var(--px-scale))
+		calc(8px * var(--px-scale))
+		calc(8px * var(--px-scale));
+}
+
+.title {
+	color: var(--color-brand-050);
+	border-image: url("/ui/title_field.png")
+		1 1 1 1 fill /
+		calc(1px * var(--px-scale))
+		calc(1px * var(--px-scale))
+		calc(1px * var(--px-scale))
+		calc(1px * var(--px-scale));
+	padding:
+		calc(0px * var(--px-scale))
+		calc(3px * var(--px-scale))
+		calc(0px * var(--px-scale))
+		calc(3px * var(--px-scale));
+	image-rendering: crisp-edges;
+  	image-rendering: pixelated;
+	flex:1;
+	align-self: stretch;
+	display: inline-flex;
+	align-items: center;
+}

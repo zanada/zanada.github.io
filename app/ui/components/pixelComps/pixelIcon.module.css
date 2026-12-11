@@ -1,0 +1,17 @@
+.icon {
+  /* display: inline-block; */
+  /* flex-shrink: 0; */
+  width: calc(1px * var(--icon-width) * var(--px-scale));
+  height: calc(1px * var(--icon-height) * var(--px-scale));
+  image-rendering: pixelated;
+}
+
+.original {
+  background: var(--icon-src) center / 100% 100% no-repeat;
+}
+
+.tinted {
+  background-color: var(--icon-color);
+  -webkit-mask: var(--icon-src) center / 100% 100% no-repeat;
+  mask: var(--icon-src) center / 100% 100% no-repeat;
+}

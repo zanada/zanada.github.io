@@ -1,0 +1,24 @@
+.box {
+  image-rendering: pixelated;
+  border-image: var(--frame-border)
+		var(--frame-st) var(--frame-sr) var(--frame-sb) var(--frame-sl) fill /
+		calc(1px * var(--frame-st) * var(--px-scale))
+		calc(1px * var(--frame-sr) * var(--px-scale))
+		calc(1px * var(--frame-sb) * var(--px-scale))
+		calc(1px * var(--frame-sl) * var(--px-scale));
+	padding:
+		calc(1px * var(--frame-pt) * var(--px-scale))
+    calc(1px * var(--frame-pr) * var(--px-scale))
+    calc(1px * var(--frame-pb) * var(--px-scale))
+    calc(1px * var(--frame-pl) * var(--px-scale));
+}
+
+
+.box[data-pressable]:active {
+  border-image: var(--frame-border-pressed)
+		var(--frame-st) var(--frame-sr) var(--frame-sb) var(--frame-sl) fill /
+		calc(1px * var(--frame-st) * var(--px-scale))
+		calc(1px * var(--frame-sr) * var(--px-scale))
+		calc(1px * var(--frame-sb) * var(--px-scale))
+		calc(1px * var(--frame-sl) * var(--px-scale));
+}

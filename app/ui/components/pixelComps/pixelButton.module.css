@@ -1,0 +1,22 @@
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	line-height: 0;
+}
+
+.btn:disabled {
+  filter: grayscale(1) brightness(0.8);
+  cursor: not-allowed;
+}
+
+.content {
+  display: inline-flex;
+  align-items: start;
+}
+
+/* Nudge content down when pressed to sell the effect */
+.btn:active .content {
+  transform: translateY(calc(1px * var(--px-scale)));
+}

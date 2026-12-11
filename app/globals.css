@@ -2,19 +2,16 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #eee9d6;
+  --background: #ffe7e3;
   --foreground: #140830;
-}
+  --px-scale: 2;
 
 
-@layer components {
-  .section-box {
-    @apply flex flex-col items-stretch w-full py-5 px-5 border border-background bg-black rounded-2xl
-  }
-  .disable-blur{
-    image-rendering: pixelated;
-  }
+  --px-border-button: url(/ui/button.png);
+  --px-border-button-pressed: url(/ui/button_pressed.png);
+  --px-border-window: url(/ui/basic_window.png);
 }
+
 
 @theme inline {
   --color-background: var(--background);
@@ -75,7 +72,7 @@ rampensau palette
 
 @media (prefers-color-scheme: light) {
   :root {
-    --background: #eee9d6;
+    --background: var(--background);
     --foreground: #140830;
   }
 }
@@ -83,6 +80,20 @@ rampensau palette
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 200%;
+  font-family: var(--font-monaco), sans-serif;
+}
+
+p {
+  line-height: 90%;
+  word-spacing: 20%;
+  font-family: var(--font-monaco), sans-serif;
+}
+
+h1 {
+  font-size: 40pt;
+  letter-spacing: 1px;
+  font-family: var(--font-jersey-10), sans-serif;
+  text-rendering: pixelated;
 }
 

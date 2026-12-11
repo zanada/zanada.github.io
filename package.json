@@ -16,7 +16,8 @@
     "node": "^25.8.1",
     "react": "19.2.3",
     "react-dom": "19.2.3",
-    "react-use": "^17.6.0"
+    "react-use": "^17.6.0",
+    "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
