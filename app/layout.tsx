@@ -17,7 +17,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${Monaco.variable} ${jersey10.variable} antialiased min-h-screen flex flex-col  items-center`}
+        className={`${Monaco.variable} ${jersey10.variable} min-h-screen flex flex-col  items-center`}
       >
         <header className="w-full flex justify-center"> </header>
         <div className="relative self-stretch flex flex-col  items-center">

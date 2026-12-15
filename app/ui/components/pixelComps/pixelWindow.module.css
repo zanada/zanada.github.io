@@ -1,6 +1,10 @@
+:root{
+	--drop-shadow-size: 4px
+}
+
 .window {
 	color: var(--color-brand-050);
-	filter: drop-shadow(calc(-4px * var(--px-scale)) calc(4px * var(--px-scale)) #cb88ff63);
+	filter: drop-shadow(calc(-1 * var(--drop-shadow-size) * var(--px-scale)) calc(1 * var(--drop-shadow-size) * var(--px-scale)) #cb88ff63);
 
 	display: flex;
 	flex-flow: column nowrap;
@@ -20,7 +24,7 @@
 	justify-content: flex-start;
 	align-items: center;
 	gap: calc(3px * var(--px-scale));
-	line-height: 0;
+	line-height: calc(8px * var(--px-scale));
 }
 .body {
 	/* background: #ff3e3e5a; */
@@ -52,3 +56,42 @@
 	display: inline-flex;
 	align-items: center;
 }
+
+.linked { cursor: pointer; }
+
+.mainLink { 
+	color: inherit; 
+	text-decoration: none; 
+	z-index:5;
+
+	padding: calc(1px * var(--px-scale)) 0 0 calc(1px * var(--px-scale));
+  margin: calc(-1px * var(--px-scale)) 0 0 calc(-1px * var(--px-scale));
+}
+.mainLink:hover,
+.mainLink:focus-visible {
+  background-color: var(--color-brand-050);
+  color: var(--color-brand-800);
+}
+
+
+.mainLink::after {
+	content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* Anything interactive sits above the overlay, wherever it is in bar/top/body */
+.linked :is(button, input, select, textarea, a:not(.mainLink), [data-interactive]) {
+	position: relative;
+  z-index: 2;
+}
+
+/* Whole-window feedback, only when the overlay (not a button) is hovered or focused */
+/* .linked:has(.mainLink:hover) { filter: 
+	brightness(1.08)
+	drop-shadow(calc(-1 * var(--drop-shadow-size) * var(--px-scale)) calc(1 * var(--drop-shadow-size) * var(--px-scale)) #cb88ff63);
+} */
+
+.mainLink:focus-visible { outline: none; }
+.linked:has(.mainLink:focus-visible) { outline: 2px dashed currentColor; outline-offset: 2px; }

@@ -1,9 +1,9 @@
-import projectData from '../../lib/project_list.json';
+'use client';
+
 import PixelatedImage from './pixelatedImage';
 import { PixelWindow } from "./pixelComps/pixelWindow";
 import { PixelButton } from "./pixelComps/pixelButton";
-
-const projects : ProjectProps[] = projectData
+import { Project, getProjects } from '@/app/lib/projects';
 
 /*
 Consider if you want to change to Date types for more formatting options
@@ -12,36 +12,22 @@ const clients: Client[] = clients_raw.map((client) : Client => {
 });
 */
 
-type ProjectProps = {
-  name: string;
-  link?: string;
-  dateStart: {month:string, year:number};
-  dateEnd?: {month:string, year:number};
-  madeWith?: string;
-  tools?: string;
-  role?: string;
-  description: string;
-  additionalLinks?: {uri:string, text:string}[];
-  thumbnail: string;
-}
 
-function ProjectEntry({project} : {project:ProjectProps}) {
+function ProjectEntry({project} : {project:Project}) {
   let roleline : string = "";
-  let toolLine : string = "";
   let dateLine : string;
 
   if (project.dateEnd !== undefined)
     dateLine = ` (${project.dateStart.month.slice(0,3)} ${project.dateStart.year} - ${project.dateEnd.month.slice(0,3)} ${project.dateEnd.year})`;
   else 
     dateLine = `${project.dateStart.month.slice(0,3)} ${project.dateStart.year}`;
-    
-  if (project.tools !== undefined) toolLine = project.tools;
 
   if (project.role !== undefined) roleline = project.role;
 
 	return (
     <PixelWindow 
       title={project.name}
+      href={`/projects/${project.slug}`}
       top={<>
         {project.link &&
           <PixelButton key={project.link}
@@ -81,7 +67,7 @@ function ProjectEntry({project} : {project:ProjectProps}) {
 	);
 }
 
-function sortProjects(a:ProjectProps, b:ProjectProps) {
+function sortProjects(a:Project, b:Project) {
   const dateA = new Date(`01 ${a.dateStart.month} ${a.dateStart.year}`);
   const dateB = new Date(`01 ${b.dateStart.month} ${b.dateStart.year}`);
   return dateB.getTime() - dateA.getTime();
@@ -90,6 +76,8 @@ function sortProjects(a:ProjectProps, b:ProjectProps) {
 type ProjectListProps = {
   top?: number;
 }
+
+const projects : Project[] = await getProjects()
 
 export default function ProjectList({top}: ProjectListProps) {
   var list = projects.sort(sortProjects)

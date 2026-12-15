@@ -47,7 +47,7 @@ export function PixelButton(props: PixelButtonProps) {
     borderSrc = "var(--px-border-button)",
     slice = [2,2,3,2],
     padding,
-    pressedSpec = {border:"var(--px-border-button-pressed)"},
+    pressedSpec = {pressedSrc:"var(--px-border-button-pressed)"},
 
     children,
     className,

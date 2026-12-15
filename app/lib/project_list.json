@@ -1,6 +1,7 @@
 [
 	{
 		"name": "Horse Hearse",
+		"slug": "horse-hearse",
 		"link": "https://oman276.itch.io/horse-hearse",
 		"type": "game",
 		"dateStart": {"month":"June", "year":2025},
@@ -15,6 +16,7 @@
 	},
 	{
 		"name": "Softbody Tetris Simulation",
+		"slug": "tetris",
 		"link": "https://github.com/zanada/cs488",
 		"type": "project",
 		"dateStart": {"month":"August", "year":2024},
@@ -25,6 +27,7 @@
 	},
 	{
 		"name": "HDR Image Generation",
+		"slug": "hdr",
 		"link": "https://zanada.github.io/hdr-imaging",
 		"type": "project",
 		"dateStart": {"month":"April", "year":2024},
@@ -37,6 +40,7 @@
 	},
 	{
 		"name": "pooL",
+		"slug": "pool",
 		"link": "https://djfox58.itch.io/pool",
 		"type": "game",
 		"dateStart": {"month":"August", "year":2025},
@@ -48,6 +52,7 @@
 	},
 	{
 		"name": "Rectifier",
+		"slug": "rectifier",
 		"link": "https://imavafe.itch.io/rectifier-1984",
 		"type": "game",
 		"dateStart": {"month":"February", "year":2026},
@@ -62,6 +67,7 @@
 	},
 	{
 		"name": "Splash Out",
+		"slug": "splash-out",
 		"link": "https://kertox662.itch.io/splash-out",
 		"type": "game",
 		"dateStart": {"month":"February", "year":2025},
@@ -76,6 +82,7 @@
 	},
 	{
 		"name": "Operator! Operator!",
+		"slug": "operator-operator",
 		"link": "https://dh0001.itch.io/operator-operator",
 		"type": "game",
 		"dateStart": {"month":"October", "year":2025},
@@ -90,6 +97,7 @@
 	},
 	{
 		"name": "Platformer Template",
+		"slug": "platformer-template",
 		"link": "https://github.com/uwgdc/Platformer-Template/",
 		"type": "project",
 		"dateStart": {"month":"March", "year":2024},
@@ -100,6 +108,7 @@
 	},
 	{
 		"name": "Let Me Summon",
+		"slug": "let-me-summon",
 		"link": "https://dh0001.itch.io/let-me-summon",
 		"type": "game",
 		"dateStart": {"month":"October", "year":2024},

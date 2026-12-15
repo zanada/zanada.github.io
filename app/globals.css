@@ -97,3 +97,10 @@ h1 {
   text-rendering: pixelated;
 }
 
+
+.no-antialiasing {
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale; /* Firefox doesn't support 'none', fallback to grayscale */
+  font-smooth: never;
+  text-rendering: optimizeSpeed;
+}

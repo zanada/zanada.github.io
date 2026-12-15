@@ -4,7 +4,7 @@ import styles from './pixelBox.module.css';
 export type Sides = number | [number, number, number, number];
 
 export interface PressedProps extends HTMLAttributes<HTMLElement> {
-  border: string;
+  pressedSrc: string;
 }
 
 type OwnProps = {
@@ -44,7 +44,7 @@ export function PixelBox<T extends ElementType='div'>({
     '--frame-pr': pr,
     '--frame-pb': pb,
     '--frame-pl': pl,
-    '--frame-border-pressed': pressedSpec?.border,
+    '--frame-border-pressed': pressedSpec?.pressedSrc,
     ...style,
   } as CSSProperties;
 

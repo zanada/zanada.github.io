@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from 'next/navigation';
 import clsx from 'clsx';
-const pages = [{link: "/", name:"Home"},{link: "/art", name:"Art"}]
+const pages = [{link: "/", name:"Home"},{link: "/projects", name:"Projects"},{link: "/art", name:"Art"}]
 
 import { twMerge } from "tailwind-merge";
 import { PixelWindow } from "./pixelComps/pixelWindow";
