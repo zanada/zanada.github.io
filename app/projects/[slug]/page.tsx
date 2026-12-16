@@ -18,7 +18,7 @@ export default async function Page({
 
   return (
     <main className="w-full flex max-w-3xl flex-col gap-4  sm:flex-col">
-      <h1>{project?.name}</h1>
+      <h1>{project?.title}</h1>
       <p>{project?.description}</p>
     </main>
   )

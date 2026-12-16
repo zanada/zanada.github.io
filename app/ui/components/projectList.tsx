@@ -1,9 +1,7 @@
-'use client';
-
 import PixelatedImage from './pixelatedImage';
 import { PixelWindow } from "./pixelComps/pixelWindow";
 import { PixelButton } from "./pixelComps/pixelButton";
-import { Project, getProjects } from '@/app/lib/projects';
+import { getProjects, type Project } from '@/app/lib/projects';
 
 /*
 Consider if you want to change to Date types for more formatting options
@@ -12,32 +10,35 @@ const clients: Client[] = clients_raw.map((client) : Client => {
 });
 */
 
+const monthYear = new Intl.DateTimeFormat('en-US', {
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+})
+
+export function formatMonthYear(date: Date | string) {
+  return monthYear.format(new Date(date))
+}
+
 
 function ProjectEntry({project} : {project:Project}) {
   let roleline : string = "";
   let dateLine : string;
 
   if (project.dateEnd !== undefined)
-    dateLine = ` (${project.dateStart.month.slice(0,3)} ${project.dateStart.year} - ${project.dateEnd.month.slice(0,3)} ${project.dateEnd.year})`;
+    dateLine = ` (${formatMonthYear(project.dateStart)} - ${formatMonthYear(project.dateEnd)})`;
   else 
-    dateLine = `${project.dateStart.month.slice(0,3)} ${project.dateStart.year}`;
+    dateLine = `${formatMonthYear(project.dateStart)}`;
 
-  if (project.role !== undefined) roleline = project.role;
+  if (project.role !== undefined) roleline = project.role.join(", ")
 
 	return (
     <PixelWindow 
-      title={project.name}
+      title={project.title}
       href={`/projects/${project.slug}`}
       top={<>
-        {project.link &&
-          <PixelButton key={project.link}
-            href={project.link}
-            icon="/ui/icon_code.png" 
-            iconSize={9}
-          />
-        }
-        {project.additionalLinks && project.additionalLinks.map(({uri, text}) => (
-          <PixelButton key={text}
+        {project.links && project.links.map(({uri}) => (
+          <PixelButton key={uri}
             href={uri}
             icon="/ui/icon_code.png" 
             iconSize={9}
@@ -52,7 +53,7 @@ function ProjectEntry({project} : {project:Project}) {
               src={"/projects/"+project.thumbnail}
               width={1920}
               height={1080}
-              alt={project.name + " Thumbnail"}
+              alt={project.title + " Thumbnail"}
               sizes="(max-width: 768px) 100vw, 20vw"
             />
           </div>
@@ -67,25 +68,17 @@ function ProjectEntry({project} : {project:Project}) {
 	);
 }
 
-function sortProjects(a:Project, b:Project) {
-  const dateA = new Date(`01 ${a.dateStart.month} ${a.dateStart.year}`);
-  const dateB = new Date(`01 ${b.dateStart.month} ${b.dateStart.year}`);
-  return dateB.getTime() - dateA.getTime();
-}
-
 type ProjectListProps = {
   top?: number;
 }
 
-const projects : Project[] = await getProjects()
-
-export default function ProjectList({top}: ProjectListProps) {
-  var list = projects.sort(sortProjects)
-  if (top) list = list.slice(0, top)
+export default async function ProjectList({top}: ProjectListProps) {
+  const projects : Project[] = await getProjects()
+  const list = top ? projects.slice(0, top) : projects
 	return (
 		<div className="flex flex-col w-full self-center gap-8 sm:gap-4">
       {list.map(projectProp => (
-        <ProjectEntry project={projectProp} key={projectProp.name} />
+        <ProjectEntry project={projectProp} key={projectProp.slug} />
       ))}
     </div>
 	);

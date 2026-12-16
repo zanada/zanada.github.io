@@ -11,6 +11,8 @@
   "dependencies": {
     "@reactuses/core": "^6.3.0",
     "brace-expansion": "^5.0.5",
+    "gray-matter": "^4.0.3",
+    "marked": "^18.4.2",
     "next": "^16.2.1",
     "next-image-export-optimizer": "^1.20.1",
     "node": "^25.8.1",
