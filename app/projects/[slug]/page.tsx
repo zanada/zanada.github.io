@@ -20,6 +20,7 @@ export default async function Page({
     <main className="w-full flex max-w-3xl flex-col gap-4  sm:flex-col">
       <h1>{project?.title}</h1>
       <p>{project?.description}</p>
+      {project?.content && <div dangerouslySetInnerHTML={{ __html: project.content }} />}
     </main>
   )
 }

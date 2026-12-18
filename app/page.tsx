@@ -1,6 +1,9 @@
 import ExportedImage from "next-image-export-optimizer";
 import Link from "next/link";
 import ProjectList from "./ui/components/projectList";
+import ImageGallery from "./ui/components/imageGallery";
+import { artData } from "./lib/art-imports";
+import { PixelButton } from "./ui/components/pixelComps/pixelButton";
 
 import githubLogo from "../public/GitHub_Invertocat_Black.svg";
 import itchLogo from "../public/itchio-textless-black.svg";
@@ -21,6 +24,17 @@ export default function Home() {
           Projects
         </h1>
         <ProjectList top={4}/>
+        <PixelButton className="h-8 self-center min-w-30">View More</PixelButton>
+      </div>
+      <div className="w-full flex flex-col gap-4 text-neutral-700 font-normal sm:flex-col">
+        <h1 className="text-center tracking-tight text-foreground dark:text-secondary-100">
+          Art
+        </h1>
+        <ImageGallery 
+          images={artData.sort((a,b) => b.created.getTime() - a.created.getTime()).slice(0,8)} 
+          targetHeight={240} 
+          spacing = {10}
+        />
       </div>
       <div className="w-full flex flex-col gap-4 text-neutral-700 font-normal sm:flex-col">
         <h1 className="text-center text-2xl font-semibold tracking-tight text-foreground dark:text-secondary-100">
